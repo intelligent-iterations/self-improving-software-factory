@@ -20,9 +20,9 @@
     "ii-agent-runtime": "git+https://github.com/intelligent-iterations/ii-agent-runtime.git#3a3ac9f351644105ecb2ab7e57bb747f80c96ded"
   },
   "devDependencies": {
-    "@types/node": "22.20.4",
-    "tsx": "4.23.15",
-    "typescript": "5.9.3"
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
   },
   "license": "Apache-2.0",
   "repository": {
