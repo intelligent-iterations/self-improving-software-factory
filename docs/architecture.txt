@@ -1,0 +1,48 @@
+ GitHub issue / task JSON          Your Codex / Claude files and archives
+            |                                    |
+            v                                    v
+ Factory workflow                    Read-only history collector
+ triage / specs / implement          freeze / deduplicate / redact
+ verify / review                                 |
+            |                                    v
+            |                            History audit coordinator
+            |                            score / current-skill review
+            +------------------+-----------------+
+                               |
+                               v
+                  Shared ContainerStages executor
+                  Public ii-agent-runtime SDK
+                  Codex CLI or built-in agent loop
+                  Scoped tools + model session
+                               |
+                  +------------+----------------+
+                  |                             |
+                  v                             v
+       DEFAULT: Docker/OpenTofu         OPTIONAL: your Fleet
+       SDK-owned lifecycle             JobRequest / resource lease
+       Bounded stdin/stdout            Private HTTP gateway
+       No agent network                Temporary scoped capability
+                  |                             |
+                  +------------+----------------+
+                               |
+                               v
+                     Fresh worker + temporary workspace
+                     Fixed checks / optional browser
+                               |
+                               v
+                     Private trace / scores / artifacts
+                     Input digests / cleanup proof
+                         |                    |
+                         v                    v
+                  Factory PRs          Offline history report
+                  Human merge only     Cited grades + edit drafts
+                         |             No installed skill edits
+                         v
+                  Approved code / instructions
+                  consumed by future delivery runs
+
+Model/GitHub credentials remain in the trusted coordinator. Workers receive no
+Docker socket or host checkout. Each fork supplies its own settings and sources.
+The checkout installs no recurring service and contains no personal history.
+History grades cover observable requests, not reconstructed historical policy.
+Human review is required before using any instruction draft.

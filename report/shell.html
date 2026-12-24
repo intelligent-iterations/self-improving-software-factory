@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Skill Doctor — your agent report</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to report</a>
+<header class="masthead">
+ <div class="brand"><span class="pixel-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>ii<span class="brand-slash">/</span>skill doctor</span></div>
+ <div class="header-actions"><span class="private-label"><span class="status-dot"></span> PRIVATE · LOCAL FILE</span><button class="icon-button" id="theme-toggle" aria-label="Switch to dark theme" title="Change theme">◐</button></div>
+</header>
+<div class="workspace">
+ <nav class="tabs" role="tablist" aria-label="Report sections">
+  <button id="tab-overview" role="tab" aria-selected="true" aria-controls="overview" data-tab="overview">Overview<span class="tab-number">01</span></button>
+  <button id="tab-conversations" role="tab" aria-selected="false" aria-controls="conversations" data-tab="conversations" tabindex="-1">Conversations<span class="tab-count" id="session-total"></span></button>
+  <button id="tab-skills" role="tab" aria-selected="false" aria-controls="skills" data-tab="skills" tabindex="-1">Skill review<span class="tab-count" id="skill-total"></span></button>
+  <button id="tab-method" role="tab" aria-selected="false" aria-controls="method" data-tab="method" tabindex="-1">Methodology<span class="tab-number">04</span></button>
+ </nav>
+ <main id="main">
+  <section id="overview" role="tabpanel" aria-labelledby="tab-overview">
+   <div class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span class="tiny-cross">+</span> THE CONVERSATION CHECKUP</div><h1>Your agents,<br>under review<span class="accent">.</span></h1><p class="hero-description">Real conversations. Cited evidence.<br>A clearer view of how your agents work.</p><div class="date-line" id="date-line"></div></div>
+    <div class="hero-aside"><div class="audit-stamp" id="audit-status"><span class="status-dot"></span> AUDIT REPORT</div><p>Built with<br><strong>ii-agent-runtime</strong></p><button class="button primary" data-go="conversations">Explore conversations <span>↗</span></button><button class="text-button export-png">↓ Download scorecard</button></div>
+   </div>
+   <div class="section-heading compact"><div><span class="eyebrow">01 / THE SCORECARD</span><h2>How your agents worked.</h2></div><div class="cohort-switch" role="group" aria-label="Scorecard cohort"><button data-cohort="parent" aria-pressed="true">Parent work</button><button data-cohort="child" aria-pressed="false">Child sessions</button><button data-cohort="validation-probe" aria-pressed="false">Probes</button></div></div>
+   <div class="scorecard">
+    <div class="headline-score"><span class="eyebrow" id="headline-label">REQUEST COMPLIANCE</span><div class="big-score"><span id="headline-score">84</span><span class="score-denominator">/100</span></div><div class="score-qualifier" id="headline-caption"></div><span class="raw-label">RAW RUBRIC MEAN</span></div>
+    <div class="score-bars" id="score-bars"></div>
+   </div>
+   <div class="score-footnote"><span id="cohort-caption"></span><span>No curved scores. Code quality is ungraded. <button class="inline-link" data-go="method">How scoring works ↗</button></span></div>
+   <div class="stat-grid" id="overview-stats"></div>
+   <div class="section-heading"><div><span class="eyebrow">02 / WHAT STOOD OUT</span><h2 id="findings-title">Findings grounded in your conversations.</h2></div><span class="micro-label">BACKED BY CITED MOMENTS</span></div>
+   <div class="findings-grid" id="findings"></div>
+   <div class="verdict"><div class="verdict-symbol" aria-hidden="true">✓</div><div><span class="eyebrow">THE INSTRUCTION VERDICT</span><h2 id="verdict-title"></h2><p id="verdict-copy"></p></div><button class="button" data-go="skills">Read the skill review <span>→</span></button></div>
+   <div class="verification-strip"><span class="status-dot"></span><strong id="proof-summary"></strong><span id="proof-detail"></span><button class="inline-link" data-go="method">View verification ↗</button></div>
+  </section>
+  <section id="conversations" role="tabpanel" aria-labelledby="tab-conversations" hidden>
+   <div class="page-heading"><span class="eyebrow">THE CONVERSATION EXPLORER</span><h1>Every conversation.<br>Every cited judgment.</h1><p>All collected eligible records are here. Filters and pagination change the view, never the audit coverage.</p></div>
+   <div class="filter-bar"><label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Search conversations</span><input id="search" type="search" placeholder="Search conversation, request, or project…" autocomplete="off"><kbd>/</kbd></label><label><span class="sr-only">Conversation cohort</span><select id="cohort-filter"><option value="parent">Parent work</option><option value="child">Child sessions</option><option value="validation-probe">Validation probes</option><option value="all">All records</option></select></label><label><span class="sr-only">Agent harness</span><select id="harness-filter"><option value="all">Both agents</option><option value="codex">Codex</option><option value="claude">Claude</option></select></label><label><span class="sr-only">Review status</span><select id="status-filter"><option value="all">All statuses</option><option value="flagged">Flagged for review</option><option value="clear">No flag</option><option value="withheld">Privacy-withheld</option></select></label></div>
+   <div class="table-meta"><span id="result-count" aria-live="polite"></span><label class="sort-label">Sort <select id="sort"><option value="recent">Newest first</option><option value="oldest">Oldest first</option><option value="compliance">Lowest compliance</option><option value="efficiency">Lowest efficiency</option></select></label></div>
+   <div class="table-scroll"><table class="conversation-table"><thead><tr><th>Conversation / request</th><th>Agent</th><th>Efficiency</th><th>Concision</th><th>Compliance</th><th>Status</th></tr></thead><tbody id="conversation-rows"></tbody></table></div><div id="empty-state" class="empty-state" hidden><span>⌕</span><h3>No matching conversations</h3><p>Try a broader search or another cohort.</p><button class="button" id="reset-filters">Reset filters</button></div>
+   <div class="pagination"><span id="page-status"></span><div><button class="button small" id="prev-page">← Previous</button><button class="button small" id="next-page">Next →</button></div></div>
+   <p class="small-note">A flag means at least one applicable segment score met the configured failure threshold. A missing grade means insufficient evidence. Scores are model judgments, not a measured success rate.</p>
+  </section>
+  <section id="skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+   <div class="page-heading"><span class="eyebrow">CURRENT INSTRUCTIONS / REAL EVIDENCE</span><h1>A review of the rules.<br>Grounded in actual work.</h1><p>Every editable skill associated with at least two flagged parent conversations was reviewed against current instructions.</p></div>
+   <div class="skill-summary" id="skill-summary"></div>
+   <div class="review-note"><span>↳</span><p id="review-scope"></p></div>
+   <div class="skill-grid" id="skill-reviews"></div>
+  </section>
+  <section id="method" role="tabpanel" aria-labelledby="tab-method" hidden>
+   <div class="page-heading"><span class="eyebrow">THE RECEIPTS</span><h1>A clear view<br>of what was measured.</h1><p>Frozen inputs, literal counts, and explicit limits. Every result stays connected to its source evidence.</p></div>
+   <div class="method-grid"><article class="panel"><span class="eyebrow">COVERAGE</span><h2>From archives to reviewed evidence.</h2><div id="coverage-funnel"></div></article><article class="panel"><span class="eyebrow">SEPARATE COHORTS</span><h2>Different work. Different denominators.</h2><div id="cohort-breakdown"></div><p class="small-note">Child sessions and exact-match validation probes never support independent recurrence claims for skill edits.</p></article></div>
+   <article class="panel rubric-panel"><span class="eyebrow">THE RUBRIC</span><h2>Raw scores, with room for “we don’t know.”</h2><p>Each applicable segment receives 0.2, 0.4, 0.6, 0.8, or 1.0. Segment scores are averaged within a conversation; the scorecard averages those conversation means. Each criterion uses only conversations with a grade.</p><div class="rubric-scale"><div><strong>20</strong><span>Major issues</span></div><div><strong>40</strong><span>Needs attention</span></div><div><strong>60</strong><span>Mixed</span></div><div><strong>80</strong><span>Good</span></div><div><strong>100</strong><span>Strong</span></div><div><strong>—</strong><span>Insufficient evidence</span></div></div><p class="small-note">The scale labels are reading aids. Hover or open a conversation for the actual grader’s reason and citations. “Concision” displays the existing verbosity score. No new scoring or overall letter grade was introduced.</p></article>
+   <div class="method-grid"><article class="panel"><span class="eyebrow">EXECUTION PROOF</span><h2>Run, retained, reconciled.</h2><div id="verification-facts"></div></article><article class="panel"><span class="eyebrow">READ THIS WITH THE SCORES</span><h2>What this audit can’t establish.</h2><ul class="limits-list" id="limitations"></ul></article></div>
+   <div class="data-downloads"><div><h3>Follow the evidence.</h3><p>These files stay beside this report in your private output directory.</p></div><a class="button" href="report.json" download="skill-doctor-results.json">↓ Results JSON</a><a class="button" href="verification.json" download="skill-doctor-verification.json">↓ Verification JSON</a></div>
+  </section>
+ </main>
+ <footer class="footer"><div><span class="footer-brand">ii / skill doctor</span><span>BUILT WITH II-AGENT-RUNTIME</span></div><span>PERSONAL AUDIT · NO EXTERNAL ASSETS</span></footer>
+</div>
+<dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow" id="dialog-kicker">CITED EVIDENCE</span><button class="icon-button" id="dialog-close" aria-label="Close details">×</button></div><div id="dialog-body"></div></dialog>
+<div class="toast" role="status" id="toast" hidden></div>
+<noscript><p class="noscript">This local report uses JavaScript to display the stored results. Enable JavaScript in Chrome, or open the adjacent report.json.</p></noscript>
+<script id="report-data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "self-improving-software-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A software factory that turns GitHub issues into verified pull requests, grades its own work and proposes fixes to its own instructions",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "build": "node scripts/clean-build.mjs && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "check": "tsc --noEmit && tsx --test test/*.test.ts test/*.test.mjs",
+    "test:integration": "tsx --test test/workflow.test.ts",
+    "test:browser": "node scripts/browser-proof.mjs",
+    "test:package": "node scripts/standalone.mjs",
+    "test:codex": "node scripts/codex-proof.mjs"
+  },
+  "dependencies": {
+    "ii-agent-runtime": "git+https://github.com/intelligent-iterations/ii-agent-runtime.git#3a3ac9f351644105ecb2ab7e57bb747f80c96ded"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.4",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/intelligent-iterations/self-improving-software-factory.git"
+  }
+}

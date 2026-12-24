@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "repository": "YOUR-OWNER/YOUR-REPOSITORY",
+  "baseBranch": "main",
+  "stateDirectory": ".factory",
+  "agent": "codex",
+  "intakeLabel": "factory",
+  "includePaths": [
+    "."
+  ],
+  "writablePaths": [
+    "src",
+    "test"
+  ],
+  "instructionPaths": [
+    ".agents/skills/testing/SKILL.md"
+  ],
+  "policyPath": null,
+  "allowTriageReproduction": false,
+  "evidence": {
+    "baseUrl": null,
+    "port": 8787
+  },
+  "checks": [
+    {
+      "command": "node",
+      "args": [
+        "--test"
+      ],
+      "timeoutSeconds": 60
+    }
+  ],
+  "browser": {
+    "enabled": false,
+    "executable": "chromium",
+    "origin": "http://127.0.0.1:3000",
+    "recordVideo": true,
+    "ffmpeg": "ffmpeg"
+  },
+  "monitoring": {
+    "enabled": false,
+    "checks": [],
+    "regressionLabel": "factory-regression"
+  },
+  "model": {
+    "name": "gpt-5.6-terra",
+    "auth": "api-key",
+    "codexAuthFile": null,
+    "maxInputBytesPerRequest": 524288,
+    "maxResponseBytes": 4194304,
+    "inputMicrousdPerMillionTokens": 2000000,
+    "outputMicrousdPerMillionTokens": 12000000,
+    "maxRequestsPerStage": 40,
+    "maxInputTokensPerRequest": 100000,
+    "maxOutputTokensPerRequest": 6000,
+    "maxCostMicrousdPerStage": 2000000
+  },
+  "learning": {
+    "improvementHourUtc": 13,
+    "lookbackHours": 24,
+    "maxRunsPerTick": 20,
+    "maxAttemptsPerIssue": 3,
+    "maxFailuresPerCycle": 20,
+    "minimumDistinctFailures": 2,
+    "sampleRate": 1,
+    "failureThreshold": 0.4,
+    "maxStagesPerTick": 32
+  },
+  "execution": "docker",
+  "docker": {
+    "image": "node:22-bookworm@sha256:18a6d90fd60542269850c80ca03b29b1d9b14d6b221ac7ee8e35b0d33ef904bd",
+    "memoryMiB": 2048,
+    "cpu": 2,
+    "timeoutSeconds": 900,
+    "setup": []
+  }
+}

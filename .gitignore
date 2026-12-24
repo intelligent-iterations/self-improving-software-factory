@@ -1,0 +1,12 @@
+node_modules/
+dist/
+config.json
+.factory*/
+*.config.json
+task.json
+.env*
+*.tgz
+*.key
+*.pem
+secrets/
+.DS_Store

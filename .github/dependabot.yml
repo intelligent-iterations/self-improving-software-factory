@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      development:
+        dependency-type: development
+    ignore:
+      # Pinned to a reviewed commit and updated by hand, with a live Docker check.
+      - dependency-name: ii-agent-runtime

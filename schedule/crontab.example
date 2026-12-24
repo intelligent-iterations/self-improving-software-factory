@@ -1,0 +1,5 @@
+# Trusted coordinator only. Every agent, verifier, judge and improver executes
+# in a fresh Fleet Docker lease. Set the private config and log paths yourself.
+# Run npm run build before installing this entry. Supply credentials through
+# your trusted service environment, never in this file or the command line.
+*/5 * * * * cd /ABSOLUTE/PATH/TO/self-improving-software-factory && /ABSOLUTE/PATH/TO/node dist/src/cli.js tick --config /PRIVATE/PATH/config.json >> /PRIVATE/PATH/factory.log 2>&1

@@ -1,0 +1,9 @@
+# Files that control what agents may do, what gets installed, and who reviews it.
+/.github/            @admincoderii @luciana-lara
+/AGENTS.md           @admincoderii @luciana-lara
+/.agents/            @admincoderii @luciana-lara
+/templates/          @admincoderii @luciana-lara
+/rubrics/            @admincoderii @luciana-lara
+/SECURITY.md         @admincoderii @luciana-lara
+/package.json        @admincoderii @luciana-lara
+/package-lock.json   @admincoderii @luciana-lara

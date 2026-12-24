@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "triageReproduction": false,
+  "stageGuidance": {
+    "triage": "For UI bugs, prefer evidence from the reproduction helper over guesses about the interface.",
+    "implementation": "Use the project's existing test conventions and preserve useful assertions."
+  }
+}
